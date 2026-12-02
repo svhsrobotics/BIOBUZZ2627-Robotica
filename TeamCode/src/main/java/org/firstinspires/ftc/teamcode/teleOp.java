@@ -1,36 +1,40 @@
 package org.firstinspires.ftc.teamcode;
-
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
-import com.qualcomm.robotcore.hardware.DcMotor;
-import com.qualcomm.robotcore.hardware.DcMotor;
-import com.qualcomm.robotcore.hardware.DcMotorEx;
-import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Servo;
-
+import org.firstinspires.ftc.teamcode.TeleBot.DriveTrain;
+import org.firstinspires.ftc.teamcode.TeleBot.Lift;
+import org.firstinspires.ftc.teamcode.TeleBot.Shooter;
 @TeleOp
 public class teleOp extends LinearOpMode {
-    DcMotor shoot1;
-    DcMotor shoot2;
-
+    Servo axon;
+    private double bigBall = 0, smallBall = 0;
     @Override
     public void runOpMode() throws InterruptedException {
-        shoot1 = hardwareMap.get(DcMotor.class, "shoot1");
-        shoot2 = hardwareMap.get(DcMotor.class, "shoot2");
-        shoot2.setDirection(DcMotorSimple.Direction.REVERSE);
+        axon = hardwareMap.get(Servo.class, "axon");
         Debouncer upbouncer = new Debouncer();
         Debouncer downbouncer = new Debouncer();
+        Debouncer shootupbouncer = new Debouncer();
+        Debouncer shootdownbouncer = new Debouncer();
         double shootPower = 0;
+        double pistonPos = 0;
+         Lift lift = new Lift(hardwareMap, 0.25);
+         Shooter shooter = new Shooter(hardwareMap);
+        DriveTrain driveTrain = new DriveTrain(hardwareMap);
         waitForStart();
         while(opModeIsActive()){
+            driveTrain.drive(gamepad1);
             if(upbouncer.update(gamepad1.dpad_up)) {
                shootPower += 0.01;
             }else if(downbouncer.update(gamepad1.dpad_down)){
                 shootPower -= 0.01;
             }
-            System.out.println("Shoot power: " + shootPower);
-            shoot1.setPower(shootPower);
-            shoot2.setPower(shootPower);
+            shooter.setPower(shootPower);
+            if(shootupbouncer.update(gamepad1.left_trigger_pressed)){
+                lift.increase();
+            } else if(shootdownbouncer.update(gamepad1.right_trigger_pressed)){
+                lift.decrease();
+            }
         }
     }
 }

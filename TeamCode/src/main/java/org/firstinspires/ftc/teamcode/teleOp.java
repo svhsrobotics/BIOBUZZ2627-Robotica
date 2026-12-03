@@ -9,7 +9,7 @@ import org.firstinspires.ftc.teamcode.TeleBot.Lift;
 import org.firstinspires.ftc.teamcode.TeleBot.Shooter;
 @TeleOp
 public class teleOp extends LinearOpMode {
-    Servo axon;
+    private Servo axon;
     private double bigBall = 0, smallBall = 0;
     @Override
     public void runOpMode() throws InterruptedException {

@@ -56,4 +56,7 @@ public class DriveTrain {
             return false;
         }
     }
+
+    public String toString{ //called whenever you try to convert the drivetrain to string
+    return(null); //TODO: finish this when i have an ide so i can see what values i actually want to print because dear god im not looking those up
 }

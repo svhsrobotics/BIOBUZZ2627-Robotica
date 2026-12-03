@@ -7,10 +7,10 @@ import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 public class DriveTrain {
-    DcMotor fL;
-    DcMotor fR;
-    DcMotor bL;
-    DcMotor bR;
+    private DcMotor fL;
+    private DcMotor fR;
+    private DcMotor bL;
+    private DcMotor bR;
 
     public DriveTrain(HardwareMap hardwareMap){
         fL = hardwareMap.get(DcMotor.class, "frontLeft");

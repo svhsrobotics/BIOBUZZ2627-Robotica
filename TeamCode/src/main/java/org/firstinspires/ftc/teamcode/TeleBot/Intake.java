@@ -4,7 +4,7 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 public class Intake {
-    private DcMotor intake;
+    private final DcMotor intake;
     public Intake(HardwareMap hardwareMap){
         intake = hardwareMap.get(DcMotor.class, "intake");
     }

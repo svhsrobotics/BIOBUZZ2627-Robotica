@@ -7,10 +7,10 @@ import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 public class DriveTrain {
-    private DcMotor fL;
-    private DcMotor fR;
-    private DcMotor bL;
-    private DcMotor bR;
+    private final DcMotor fL;
+    private final DcMotor fR;
+    private final DcMotor bL;
+    private final DcMotor bR;
 
     public DriveTrain(HardwareMap hardwareMap){
         fL = hardwareMap.get(DcMotor.class, "frontLeft");
@@ -57,6 +57,8 @@ public class DriveTrain {
         }
     }
 
-    public String toString{ //called whenever you try to convert the drivetrain to string
-    return(null); //TODO: finish this when i have an ide so i can see what values i actually want to print because dear god im not looking those up
+    public String toString()
+    { //called whenever you try to convert the drivetrain to string
+        return ("Front left power: " + fL.getPower()) + " Front right power: " + fR.getPower() + " Back left power: " + bL.getPower() + " Back right power: " + bR.getPower();
+    }
 }

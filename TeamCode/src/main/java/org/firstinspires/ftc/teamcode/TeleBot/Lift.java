@@ -4,9 +4,9 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 
 public class Lift  {
-    private Servo piston1;
-    private Servo piston2;
-    private double interval;
+    private final Servo piston1;
+    private final Servo piston2;
+    private final double interval;
     private double height;
 
     public Lift(HardwareMap hardwareMap, double interval) {

@@ -40,5 +40,20 @@ public class DriveTrain {
         bL.setPower(backLeftPower);
         fR.setPower(frontRightPower);
         bR.setPower(backRightPower);
+
+    }
+    public void setBrakingMode(DcMotor.ZeroPowerBehavior zeroPowerBehavior){
+        fL.setZeroPowerBehavior(zeroPowerBehavior);
+        bL.setZeroPowerBehavior(zeroPowerBehavior);
+        fR.setZeroPowerBehavior(zeroPowerBehavior);
+        bR.setZeroPowerBehavior(zeroPowerBehavior);
+    }
+
+    public boolean isRunning(){
+        if(fL.getPower() != 0 || fR.getPower() != 0 || bR.getPower() != 0 || bL.getPower() != 0){
+            return true;
+        }else{
+            return false;
+        }
     }
 }

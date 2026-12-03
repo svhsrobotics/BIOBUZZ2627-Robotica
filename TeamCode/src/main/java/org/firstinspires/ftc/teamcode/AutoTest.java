@@ -13,6 +13,7 @@ public class AutoTest extends LinearOpMode {
         waitForStart();
         Actions.runBlocking(
                 shooter.doShootGood()
+
                 //all your actions go here
 
 

@@ -5,6 +5,7 @@ import androidx.annotation.NonNull;
 import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
 import com.acmerobotics.roadrunner.Action;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 
@@ -15,7 +16,7 @@ public class Shooter {
     public Shooter(HardwareMap hardwareMap) {
         shootMotor = hardwareMap.get(DcMotorEx.class, "shoot1");
         reversedMotor = hardwareMap.get(DcMotorEx.class, "shoot2");
-
+        reversedMotor.setDirection(DcMotorSimple.Direction.REVERSE);
 
     }
 
@@ -25,7 +26,8 @@ public class Shooter {
         @Override
         public boolean run(@NonNull TelemetryPacket telemetryPacket) {
             if(!initialized) {
-            shootMotor.setPower(-.03);
+            shootMotor.setPower(-.3);
+            reversedMotor.setPower(-0.3);
            initialized = true;
             }
             double velocity = shootMotor.getVelocity();

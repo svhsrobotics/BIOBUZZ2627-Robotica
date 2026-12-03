@@ -1,0 +1,26 @@
+package org.firstinspires.ftc.teamcode.TeleBot;
+
+import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.HardwareMap;
+
+public class Intake {
+    private DcMotor intake;
+    public Intake(HardwareMap hardwareMap){
+        intake = hardwareMap.get(DcMotor.class, "intake");
+    }
+    public void setPower(double power){
+        intake.setPower(power);
+    }
+    public void zoom(){
+        intake.setPower(-1);
+    }
+
+    public boolean isRunning(){
+        if(intake.getPower() != 0){//i know  that the ide wants to simplify it but i think this is easier to read so ¯\_(ツ)_/¯
+            return true;
+        }
+        else{
+            return false;
+        }
+    }
+}

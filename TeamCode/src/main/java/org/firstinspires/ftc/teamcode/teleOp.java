@@ -1,8 +1,10 @@
 package org.firstinspires.ftc.teamcode;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.Servo;
 import org.firstinspires.ftc.teamcode.TeleBot.DriveTrain;
+import org.firstinspires.ftc.teamcode.TeleBot.Intake;
 import org.firstinspires.ftc.teamcode.TeleBot.Lift;
 import org.firstinspires.ftc.teamcode.TeleBot.Shooter;
 @TeleOp
@@ -21,6 +23,8 @@ public class teleOp extends LinearOpMode {
          Lift lift = new Lift(hardwareMap, 0.25);
          Shooter shooter = new Shooter(hardwareMap);
         DriveTrain driveTrain = new DriveTrain(hardwareMap);
+        driveTrain.setBrakingMode(DcMotor.ZeroPowerBehavior.BRAKE);
+        Intake intake = new Intake(hardwareMap);
         waitForStart();
         while(opModeIsActive()){
             driveTrain.drive(gamepad1);
@@ -34,6 +38,15 @@ public class teleOp extends LinearOpMode {
                 lift.increase();
             } else if(shootdownbouncer.update(gamepad1.right_trigger_pressed)){
                 lift.decrease();
+            }
+            if(gamepad1.a){
+                intake.zoom();
+            }else{
+                intake.setPower(0);
+            }
+
+            if(driveTrain.isRunning() && !intake.isRunning()){
+                intake.zoom();
             }
         }
     }

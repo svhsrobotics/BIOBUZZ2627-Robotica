@@ -11,7 +11,15 @@ public class DriveTrain {
     private final DcMotor fR;
     private final DcMotor bL;
     private final DcMotor bR;
+    public enum MOTORS{
+        FrontLeft, FrontRight, BackLeft, BackRight
 
+    }
+
+    /**
+     * constructor for the drive train
+     * @param hardwareMap
+     */
     public DriveTrain(HardwareMap hardwareMap){
         fL = hardwareMap.get(DcMotor.class, "frontLeft");
         fR = hardwareMap.get(DcMotor.class, "frontRight");
@@ -23,7 +31,11 @@ public class DriveTrain {
         //fR.setDirection(DcMotorSimple.Direction.REVERSE);
     }
 
-    public void drive(Gamepad gamepad1){
+    /**
+     * the mecanum drive code
+     * @param gamepad1
+     */
+    public void mecanumDrive(Gamepad gamepad1){
         double y = -gamepad1.left_stick_y; // Remember, Y stick value is reversed
         double x = gamepad1.left_stick_x;// * 1.1; // Counteract imperfect strafing
         double rx = gamepad1.right_stick_x;
@@ -49,6 +61,9 @@ public class DriveTrain {
         bR.setZeroPowerBehavior(zeroPowerBehavior);
     }
 
+    /**
+     * @return whether any of the motors have any power
+     */
     public boolean isRunning(){
         if(fL.getPower() != 0 || fR.getPower() != 0 || bR.getPower() != 0 || bL.getPower() != 0){
             return true;
@@ -60,5 +75,23 @@ public class DriveTrain {
     public String toString()
     { //called whenever you try to convert the drivetrain to string
         return ("Front left power: " + fL.getPower()) + " Front right power: " + fR.getPower() + " Back left power: " + bL.getPower() + " Back right power: " + bR.getPower();
+    }
+
+    /**
+     *  used to access an individual motor rather than just mecanumDrive
+     * @param motor
+     * @return the motor referenced by the motor enum
+     * @throws IllegalArgumentException
+     */
+    public DcMotor getMotor(MOTORS motor) throws IllegalAccessException {
+        switch (motor){
+            case FrontLeft: return fL;
+            case BackLeft: return bL;
+            case FrontRight: return fR;
+            case BackRight: return bR;
+
+            default: throw new IllegalArgumentException("Motor does not exist: " + motor);
+        }
+        
     }
 }

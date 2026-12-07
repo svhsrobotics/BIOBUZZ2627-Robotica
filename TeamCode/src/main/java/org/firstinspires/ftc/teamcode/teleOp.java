@@ -27,7 +27,7 @@ public class teleOp extends LinearOpMode {
         Intake intake = new Intake(hardwareMap);
         waitForStart();
         while(opModeIsActive()){
-            driveTrain.drive(gamepad1);
+            driveTrain.mecanumDrive(gamepad1);
             if(upbouncer.update(gamepad1.dpad_up)) {
                shootPower += 0.01;
             }else if(downbouncer.update(gamepad1.dpad_down)){

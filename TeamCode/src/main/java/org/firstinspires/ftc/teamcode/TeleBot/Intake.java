@@ -8,9 +8,18 @@ public class Intake {
     public Intake(HardwareMap hardwareMap){
         intake = hardwareMap.get(DcMotor.class, "intake");
     }
+
+    /**
+     * sets the power to the given value
+     * @param power
+     */
     public void setPower(double power){
         intake.setPower(power);
     }
+
+    /**
+     * sets the power to -1
+     */
     public void zoom(){
         intake.setPower(-1);
     }

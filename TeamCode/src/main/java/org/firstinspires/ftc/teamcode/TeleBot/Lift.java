@@ -20,12 +20,31 @@ public class Lift  {
         piston2.setPosition(height);
     }
 
-
+    /**
+     * sets the position of the lift servos
+     * @param height
+     */
     public void setPos(double height){
         this.height = height;
         lift();
 
 
+    }
+
+    /**
+     * getter method for height
+     * @return height
+     */
+
+    public double getPos(){
+        return height;
+    }
+    /**
+     * getter method for interval
+     * @return interval
+     */
+    public double getInterval(){
+        return interval;
     }
     public void increase(){
         height += interval;

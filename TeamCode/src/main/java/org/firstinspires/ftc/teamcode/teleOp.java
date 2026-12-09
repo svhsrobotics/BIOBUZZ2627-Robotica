@@ -48,6 +48,9 @@ public class teleOp extends LinearOpMode {
             if(driveTrain.isRunning() && !intake.isRunning()){
                 intake.zoom();
             }
+            telemetry.addData("height", lift.getPos());
+            telemetry.addData("shooter speed", shootPower);
+            telemetry.update();
         }
     }
 }

@@ -5,9 +5,9 @@ import com.acmerobotics.roadrunner.Vector2d;
 
 import org.firstinspires.ftc.teamcode.MecanumDrive;
 
-public class AutoActions {
+public class AutoPaths {
    private final MecanumDrive drive;
-    public AutoActions(MecanumDrive drive){
+    public AutoPaths(MecanumDrive drive){
         this.drive = drive;
     }
 
@@ -22,5 +22,11 @@ public class AutoActions {
 
     }
 
-    //other actions here!
+    public Action drivePathA(Pose2d startPos, Vector2d[] positions){
+        return  drive.actionBuilder(startPos).strafeTo(positions[0]).build();
+    }
+
+
+
+    //other paths here!
 }

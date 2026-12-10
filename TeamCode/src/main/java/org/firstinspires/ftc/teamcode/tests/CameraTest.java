@@ -18,9 +18,15 @@ public class CameraTest extends LinearOpMode {
         waitForStart();
         while(opModeIsActive()){
             Position robotPos = cameraTest.getPos();
-            telemetry.addData("x", robotPos.x );
-            telemetry.addData("y", robotPos.y);
-            telemetry.addData("z", robotPos.z);
+            if(robotPos != null) {
+                telemetry.addData("x", robotPos.x);
+                telemetry.addData("y", robotPos.y);
+                telemetry.addData("z", robotPos.z);
+            }
+            else{
+                telemetry.addLine("Pos is null");
+            }
+            telemetry.update();
 
         }
     }

@@ -33,7 +33,9 @@ public class Auto extends LinearOpMode {
         Shooter shooter = new Shooter(hardwareMap);
         Intake intake = new Intake(hardwareMap);
         while(opModeInInit()) {
-            startPose = new Pose2d(new Vector2d(camera.getPos().x, camera.getPos().y), Rotation2d.exp(camera.getAngle().getYaw())); //update the robot angle while it's init
+            if(camera.getPos() != null) {
+                startPose = new Pose2d(new Vector2d(camera.getPos().x, camera.getPos().y), Rotation2d.exp(camera.getAngle().getYaw())); //update the robot angle while it's init
+            }
         }
             MecanumDrive drive = new MecanumDrive(hardwareMap, startPose);
             AutoPaths actions = new AutoPaths(drive);

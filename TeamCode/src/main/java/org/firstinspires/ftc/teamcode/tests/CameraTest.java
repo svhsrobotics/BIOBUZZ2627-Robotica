@@ -21,7 +21,7 @@ public class CameraTest extends LinearOpMode {
             if(robotPos != null) {
                 telemetry.addData("x", robotPos.x);
                 telemetry.addData("y", robotPos.y);
-                telemetry.addData("z", robotPos.z);
+                telemetry.addData("z", robotPos.z); //z is up
             }
             else{
                 telemetry.addLine("Pos is null");

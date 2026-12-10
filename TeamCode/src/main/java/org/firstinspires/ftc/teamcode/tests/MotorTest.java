@@ -1,10 +1,12 @@
-package org.firstinspires.ftc.teamcode;
+package org.firstinspires.ftc.teamcode.tests;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
-import com.qualcomm.robotcore.hardware.DcMotorEx;
-@TeleOp
+
+import org.firstinspires.ftc.teamcode.Debouncer;
+
+@TeleOp(group="TEST")
 public class MotorTest extends LinearOpMode {
 
     DcMotor frontLeft;

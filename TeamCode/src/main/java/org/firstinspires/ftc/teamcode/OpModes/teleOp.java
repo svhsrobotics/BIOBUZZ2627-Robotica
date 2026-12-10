@@ -1,8 +1,10 @@
-package org.firstinspires.ftc.teamcode;
+package org.firstinspires.ftc.teamcode.OpModes;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.Servo;
+
+import org.firstinspires.ftc.teamcode.Debouncer;
 import org.firstinspires.ftc.teamcode.TeleBot.DriveTrain;
 import org.firstinspires.ftc.teamcode.TeleBot.Intake;
 import org.firstinspires.ftc.teamcode.TeleBot.Lift;

@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode;
+package org.firstinspires.ftc.teamcode.OpModes;
 
 import com.acmerobotics.roadrunner.Pose2d;
 import com.acmerobotics.roadrunner.Rotation2d;
@@ -12,12 +12,13 @@ import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.Position;
 import org.firstinspires.ftc.robotcore.external.navigation.YawPitchRollAngles;
+import org.firstinspires.ftc.teamcode.MecanumDrive;
 import org.firstinspires.ftc.teamcode.autoBot.AutoPaths;
 import org.firstinspires.ftc.teamcode.autoBot.Camera;
 import org.firstinspires.ftc.teamcode.autoBot.Intake;
 import org.firstinspires.ftc.teamcode.autoBot.Shooter;
 @Autonomous
-public class AutoTest extends LinearOpMode {
+public class Auto extends LinearOpMode {
     private Pose2d startPose;
     private final Vector2d[] positions = {
             new Vector2d(50, 50),

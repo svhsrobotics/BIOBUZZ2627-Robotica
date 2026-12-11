@@ -22,8 +22,8 @@ public class AutoPaths {
 
     }
 
-    public Action drivePathA(Pose2d startPos, Vector2d[] positions){
-        return  drive.actionBuilder(startPos).strafeTo(positions[0]).build();
+    public Action drivePathA(Pose2d startPos, Vector2d positios){
+        return  drive.actionBuilder(startPos).strafeTo(position).build();
     }
 
 

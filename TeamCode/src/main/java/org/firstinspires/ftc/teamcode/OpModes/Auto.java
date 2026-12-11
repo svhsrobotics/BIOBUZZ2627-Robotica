@@ -22,7 +22,7 @@ public class Auto extends LinearOpMode {
     private Pose2d startPose;
     private final Vector2d[] positions = {
             new Vector2d(60, -10),
-            new Vector2d(90, 90)
+            new Vector2d(-15, -60)
 
     };
     @Override
@@ -44,9 +44,10 @@ public class Auto extends LinearOpMode {
 
         waitForStart();
         Actions.runBlocking(new SequentialAction(
-               actions.drivePathA(drive.localizer.getPose(), positions),
-                shooter.doShootGood()
+               actions.drivePathA(drive.localizer.getPose(), positions[0]),
+                shooter.doShootGood(),
             //TODO:Add the action for liam's rampy thing 
+                actions.drivePathA(drive.localizer.getPose(), positions[1])
 
 
 

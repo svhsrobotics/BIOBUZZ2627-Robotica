@@ -21,7 +21,7 @@ import org.firstinspires.ftc.teamcode.autoBot.Shooter;
 public class Auto extends LinearOpMode {
     private Pose2d startPose;
     private final Vector2d[] positions = {
-            new Vector2d(50, 50),
+            new Vector2d(60, -10),
             new Vector2d(90, 90)
 
     };
@@ -45,8 +45,8 @@ public class Auto extends LinearOpMode {
         waitForStart();
         Actions.runBlocking(new SequentialAction(
                actions.drivePathA(drive.localizer.getPose(), positions),
-                actions.babysFirstRRMovement(drive.localizer.getPose()),
                 shooter.doShootGood()
+            //TODO:Add the action for liam's rampy thing 
 
 
 
